@@ -9,7 +9,12 @@ An autonomous mobile robot built on **ROS 2 Humble** and **Raspberry Pi 4B** wit
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
 ## Demo
-> Add a GIF/video of the robot docking and moving here (`docs/demo.gif`).
+
+**AMR platform — solar-plant inspection application**
+
+| Autonomous drive | Navigation / inspection |
+|---|---|
+| ![AMR demo](docs/amr_a.gif) | ![AMR navigation](docs/amr_b.gif) |
 
 ## Highlights
 - Differential-drive control with motor driver + encoder odometry
