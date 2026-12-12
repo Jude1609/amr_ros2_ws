@@ -20,6 +20,9 @@ An autonomous mobile robot built on **ROS 2 Humble** and **Raspberry Pi 4B** wit
 - Modular ROS 2 packages (`bringup`, `driver`, `vision`, `http_api`, `navigation`)
 
 ## Architecture
+
+![AMR architecture](docs/architecture.png)
+
 ```
 Camera / Motor Driver / LiDAR
             │

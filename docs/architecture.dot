@@ -1,0 +1,30 @@
+digraph AMR {
+  rankdir=LR; bgcolor="#0b1220"; pad=0.3; nodesep=0.5; ranksep=0.9;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#22d3ee", fillcolor="#0f1b2d", fontcolor="#e6f6ff", penwidth=1.6];
+  edge [color="#3b5b7a", penwidth=1.6, arrowsize=0.8];
+
+  subgraph cluster_hw {
+    label="Hardware"; fontcolor="#9fb6cf"; fontname="DejaVu Sans"; style="rounded,dashed"; color="#2b4766";
+    cam  [label="USB / CSI Camera\n(vision)"];
+    mot  [label="Motor Driver\n+ Encoders (odom)"];
+    lid  [label="LiDAR\n(optional, SLAM)"];
+  }
+
+  subgraph cluster_pi {
+    label="Raspberry Pi 4B — ROS 2 Humble"; fontcolor="#34d399"; fontname="DejaVu Sans"; style="rounded"; color="#34d399";
+    v    [label="amr_vision\ncamera_node", fillcolor="#12263a"];
+    d    [label="amr_driver\ndrive_node", fillcolor="#12263a"];
+    nav  [label="amr_navigation\nSLAM + Nav2", fillcolor="#12263a"];
+    api  [label="amr_http_api\nFastAPI + WS", fillcolor="#12263a"];
+  }
+
+  hmi [label="Web HMI\n(browser / mobile)\nlive cam · goals · status", fillcolor="#1a1440", color="#a78bfa"];
+
+  cam -> v;
+  lid -> nav;
+  mot -> d;
+  v -> nav; d -> nav;
+  nav -> api;
+  api -> hmi [dir=both, label="HTTP / WebSocket", fontcolor="#9fb6cf", fontsize=10];
+  d -> mot [dir=both];
+}
